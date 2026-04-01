@@ -1,58 +1,52 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-import 'core/constants.dart';
-import 'features/auth/auth_service.dart';
-import 'features/auth/login_page.dart';
-import 'features/dashboard/dashboard_page.dart';
-import 'features/attendance/mark_attendance_page.dart';
-import 'features/attendance/attendance_service.dart';
+import 'package:school_management_app/core/database/app_database.dart';
+import 'package:school_management_app/core/theme/app_theme.dart';
+import 'package:school_management_app/routes/app_router.dart';
+// import 'package:flutter/services.dart';
+// import 'core/theme/app_theme.dart';
+// import 'routes/app_router.dart';
 
-void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => AuthService()..checkAuthStatus(),
-      child: ChangeNotifierProvider(
-        create: (_) => AttendanceService(),
-        child: const MyApp(),
-      ),
-    ),
-  );
-}
+// void main() {
+//   WidgetsFlutterBinding.ensureInitialized();
+//   SystemChrome.setPreferredOrientations([
+//     DeviceOrientation.portraitUp,
+//     DeviceOrientation.portraitDown,
+//   ]);
+//   SystemChrome.setSystemUIOverlayStyle(
+//     const SystemUiOverlayStyle(
+//       statusBarColor: Colors.transparent,
+//       statusBarIconBrightness: Brightness.dark,
+//       systemNavigationBarColor: Colors.white,
+//       systemNavigationBarIconBrightness: Brightness.dark,
+//     ),
+//   );
+//   runApp(const SchoolManagementApp());
+// }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class SchoolManagementApp extends StatelessWidget {
+  const SchoolManagementApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'School Management',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-        useMaterial3: true,
-      ),
-      home: const AuthWrapper(),
-      routes: {
-        '/login': (context) => const LoginPage(),
-        '/dashboard': (context) => const DashboardPage(),
-        '/mark-attendance': (context) => const MarkAttendancePage(),
-      },
+      title: 'EduManage',
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
+      onGenerateRoute: AppRouter.generateRoute,
+      initialRoute: '/',
     );
   }
 }
 
-class AuthWrapper extends StatelessWidget {
-  const AuthWrapper({super.key});
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
 
-  @override
-  Widget build(BuildContext context) {
-    return Consumer<AuthService>(
-      builder: (context, auth, _) {
-        if (auth.isAuthenticated) {
-          return const DashboardPage();
-        } else {
-          return const LoginPage();
-        }
-      },
-    );
-  }
+  final db = AppDatabase();
+
+  await db.insertDummyFees();
+
+  final fees = await db.watchFees().first;
+  print(fees);
+
+  runApp(const SchoolManagementApp());
 }
