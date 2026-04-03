@@ -79,6 +79,7 @@ class _LoginScreenState extends State<LoginScreen>
     await Future.delayed(const Duration(milliseconds: 160));
     await _sheetController.forward();
     await Future.delayed(const Duration(milliseconds: 100));
+    if (mounted) _phoneFocusNode.requestFocus();
   }
 
   @override
@@ -167,12 +168,9 @@ class _LoginScreenState extends State<LoginScreen>
           ),
         ),
         // Decorative ring circles
-        const Positioned(
-            top: -60, right: -40, child: _Ring(size: 220, opacity: 0.07)),
-        const Positioned(
-            top: 100, left: -60, child: _Ring(size: 160, opacity: 0.05)),
-        const Positioned(
-            top: 200, right: 50, child: _Ring(size: 80, opacity: 0.08)),
+        const Positioned(top: -60, right: -40, child: _Ring(size: 220, opacity: 0.07)),
+        const Positioned(top: 100, left: -60, child: _Ring(size: 160, opacity: 0.05)),
+        const Positioned(top: 200, right: 50,  child: _Ring(size: 80,  opacity: 0.08)),
         // Dot-grid texture
         Positioned.fill(
           child: Opacity(
@@ -362,7 +360,7 @@ class _LoginScreenState extends State<LoginScreen>
                   return null;
                 },
                 decoration: InputDecoration(
-                  hintText: 'Enter your phone number',
+                  hintText: '03XX XXXXXXX',
                   hintStyle: const TextStyle(
                     color: AppColors.grey400,
                     fontWeight: FontWeight.w400,
@@ -389,7 +387,7 @@ class _LoginScreenState extends State<LoginScreen>
                             borderRadius: BorderRadius.circular(8),
                           ),
                           child: const Text(
-                            '+91',
+                            '+92',
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,

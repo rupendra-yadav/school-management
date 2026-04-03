@@ -35,11 +35,10 @@ class _OtpScreenState extends State<OtpScreen>
       vsync: this,
       duration: const Duration(milliseconds: 600),
     );
-    _fadeAnim = Tween<double>(begin: 0, end: 1).animate(
-        CurvedAnimation(parent: _animController, curve: Curves.easeOut));
+    _fadeAnim = Tween<double>(begin: 0, end: 1)
+        .animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
     _slideAnim = Tween<Offset>(begin: const Offset(0, 0.06), end: Offset.zero)
-        .animate(
-            CurvedAnimation(parent: _animController, curve: Curves.easeOut));
+        .animate(CurvedAnimation(parent: _animController, curve: Curves.easeOut));
     _animController.forward();
     _startResendTimer();
     // Auto-focus first digit
@@ -67,7 +66,8 @@ class _OtpScreenState extends State<OtpScreen>
     super.dispose();
   }
 
-  String get _enteredOtp => _controllers.map((c) => c.text).join();
+  String get _enteredOtp =>
+      _controllers.map((c) => c.text).join();
 
   void _verifyOtp() async {
     if (_enteredOtp.length < 4) {
@@ -125,8 +125,7 @@ class _OtpScreenState extends State<OtpScreen>
             position: Tween<Offset>(
               begin: const Offset(1, 0),
               end: Offset.zero,
-            ).animate(
-                CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
+            ).animate(CurvedAnimation(parent: animation, curve: Curves.easeOutCubic)),
             child: child,
           );
         },
@@ -353,15 +352,12 @@ class _OtpScreenState extends State<OtpScreen>
                     ),
                     child: const Row(
                       children: [
-                        Icon(
-                          Icons.lightbulb_outline_rounded,
-                          size: 16,
-                          color: AppColors.primary,
-                        ),
+                        Icon(Icons.lightbulb_outline_rounded,
+                            size: 16, color: AppColors.primary),
                         SizedBox(width: 8),
                         Expanded(
                           child: Text(
-                            'Please check your SMS for the OTP sent to your registered mobile number. Enter the code here to continue.',
+                            'Demo OTP: 1234  •  Your role will be auto-detected from your phone number.',
                             style: TextStyle(
                               fontSize: 12,
                               color: AppColors.primary,

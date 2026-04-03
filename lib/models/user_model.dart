@@ -34,15 +34,7 @@ extension UserRoleExtension on UserRole {
   List<String> get allowedModules {
     switch (this) {
       case UserRole.admin:
-        return [
-          'Fees',
-          'Expenses',
-          'Salary',
-          'Attendance',
-          'Engagement',
-          'Notes',
-          'Reports'
-        ];
+        return ['Fees', 'Expenses', 'Salary', 'Attendance', 'Engagement', 'Notes', 'Reports'];
       case UserRole.principal:
         return ['Attendance', 'Engagement', 'Notes', 'Reports'];
       case UserRole.teacher:
@@ -71,34 +63,34 @@ class AppUser {
 
 // Mock OTP → role mapping (phone → user)
 final Map<String, AppUser> mockUsers = {
-  '9876543210': const AppUser(
-    name: 'Rahul Sharma',
-    phone: '9876543210',
+  '03001234567': const AppUser(
+    name: 'Zafar Ahmed',
+    phone: '03001234567',
     role: UserRole.admin,
-    school: 'Sunrise Public School',
+    school: 'Bright Future School',
   ),
-  '9123456780': const AppUser(
-    name: 'Dr. Ananya Iyer',
-    phone: '9123456780',
+  '03111234567': const AppUser(
+    name: 'Dr. Samina Malik',
+    phone: '03111234567',
     role: UserRole.principal,
-    school: 'Sunrise Public School',
+    school: 'Bright Future School',
   ),
-  '9988776655': const AppUser(
-    name: 'Vikram Singh',
-    phone: '9988776655',
+  '03211234567': const AppUser(
+    name: 'Usman Raza',
+    phone: '03211234567',
     role: UserRole.teacher,
-    school: 'Sunrise Public School',
+    school: 'Bright Future School',
   ),
-  '9090909090': const AppUser(
-    name: 'Priya Mehta',
-    phone: '9090909090',
+  '03311234567': const AppUser(
+    name: 'Nadia Baig',
+    phone: '03311234567',
     role: UserRole.accountant,
-    school: 'Sunrise Public School',
+    school: 'Bright Future School',
   ),
-  '9812345678': const AppUser(
-    name: 'Arjun Patel',
-    phone: '9812345678',
+  '03411234567': const AppUser(
+    name: 'Tariq Aziz',
+    phone: '03411234567',
     role: UserRole.staff,
-    school: 'Sunrise Public School',
+    school: 'Bright Future School',
   ),
 };

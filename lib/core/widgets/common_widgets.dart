@@ -284,7 +284,7 @@ class ModuleCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: AppColors.white,
           borderRadius: BorderRadius.circular(16),
@@ -332,11 +332,11 @@ class ModuleCard extends StatelessWidget {
                 ],
               ],
             ),
-            const SizedBox(height: 14),
+            const SizedBox(height: 10),
             Text(
               title,
               style: const TextStyle(
-                fontSize: 15,
+                fontSize: 14,
                 fontWeight: FontWeight.w700,
                 color: AppColors.textDark,
                 letterSpacing: -0.2,
@@ -346,7 +346,7 @@ class ModuleCard extends StatelessWidget {
             Text(
               subtitle,
               style: const TextStyle(
-                fontSize: 12,
+                fontSize: 10,
                 color: AppColors.textLight,
                 fontWeight: FontWeight.w400,
               ),
@@ -385,18 +385,18 @@ class SectionHeader extends StatelessWidget {
             letterSpacing: -0.3,
           ),
         ),
-        // if (actionLabel != null)
-        //   GestureDetector(
-        //     onTap: onAction,
-        //     child: Text(
-        //       actionLabel!,
-        //       style: const TextStyle(
-        //         fontSize: 13,
-        //         fontWeight: FontWeight.w600,
-        //         color: AppColors.primary,
-        //       ),
-        //     ),
-        //   ),
+        if (actionLabel != null)
+          GestureDetector(
+            onTap: onAction,
+            child: Text(
+              actionLabel!,
+              style: const TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: AppColors.primary,
+              ),
+            ),
+          ),
       ],
     );
   }
@@ -500,7 +500,6 @@ class EmptyState extends StatelessWidget {
   }
 }
 
-// ── StatsCard ─────────────────────────────────────────────────────────────────
 class StatsCard extends StatelessWidget {
   final String title;
   final String value;
@@ -522,7 +521,7 @@ class StatsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
         // Tinted background using the card's own colour — no plain white
         color: bgColor,
@@ -579,7 +578,7 @@ class StatsCard extends StatelessWidget {
               Text(
                 value,
                 style: TextStyle(
-                  fontSize: 26,
+                  fontSize: 18,
                   fontWeight: FontWeight.w900,
                   color: color,
                   letterSpacing: -1.0,

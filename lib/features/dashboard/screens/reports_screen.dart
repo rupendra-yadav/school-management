@@ -6,16 +6,24 @@ import '../../../models/data_models.dart';
 class ReportsScreen extends StatelessWidget {
   const ReportsScreen({super.key});
 
+  // Number formatter: 1000 → 1k, 100000 → 1L, 1500 → 1.5k, etc.
+  String _formatNumber(num value) {
+    if (value >= 100000) {
+      final l = value / 100000;
+      return '${l % 1 == 0 ? l.toInt() : l.toStringAsFixed(1)}L';
+    } else if (value >= 1000) {
+      final k = value / 1000;
+      return '${k % 1 == 0 ? k.toInt() : k.toStringAsFixed(1)}k';
+    }
+    return value.toInt().toString();
+  }
+
   @override
   Widget build(BuildContext context) {
-    final totalFees =
-        MockData.fees.fold(0.0, (s, f) => s + f.totalAmount);
-    final collectedFees =
-        MockData.fees.fold(0.0, (s, f) => s + f.paidAmount);
-    final totalExpenses =
-        MockData.expenses.fold(0.0, (s, e) => s + e.amount);
-    final totalSalary =
-        MockData.salaries.fold(0.0, (s, sal) => s + sal.amount);
+    final totalFees = MockData.fees.fold(0.0, (s, f) => s + f.totalAmount);
+    final collectedFees = MockData.fees.fold(0.0, (s, f) => s + f.paidAmount);
+    final totalExpenses = MockData.expenses.fold(0.0, (s, e) => s + e.amount);
+    final totalSalary = MockData.salaries.fold(0.0, (s, sal) => s + sal.amount);
     final presentStudents = MockData.studentAttendance
         .where((a) => a.status == AttendanceStatus.present)
         .length;
@@ -41,15 +49,15 @@ class ReportsScreen extends StatelessWidget {
               children: [
                 StatsCard(
                   title: 'Fees Collected',
-                  value: 'Rs ${collectedFees.toInt()}',
+                  value: 'Rs ${_formatNumber(collectedFees)}',
                   icon: Icons.credit_card_rounded,
                   color: AppColors.feesAccent,
                   bgColor: AppColors.feesBg,
-                  subtitle: 'of Rs ${totalFees.toInt()} total',
+                  subtitle: 'of Rs ${_formatNumber(totalFees)} total',
                 ),
                 StatsCard(
                   title: 'Total Expenses',
-                  value: 'Rs ${totalExpenses.toInt()}',
+                  value: 'Rs ${_formatNumber(totalExpenses)}',
                   icon: Icons.receipt_long_rounded,
                   color: AppColors.expenseAccent,
                   bgColor: AppColors.expenseBg,
@@ -57,15 +65,20 @@ class ReportsScreen extends StatelessWidget {
                 ),
                 StatsCard(
                   title: 'Salary Disbursed',
-                  value: 'Rs ${MockData.salaries.where((s) => s.status == SalaryStatus.paid).fold(0.0, (s, sal) => s + sal.amount).toInt()}',
+                  value: 'Rs ${_formatNumber(
+                    MockData.salaries
+                        .where((s) => s.status == SalaryStatus.paid)
+                        .fold(0.0, (sum, sal) => sum + sal.amount),
+                  )}',
                   icon: Icons.wallet_rounded,
                   color: AppColors.salaryAccent,
                   bgColor: AppColors.salaryBg,
-                  subtitle: 'of Rs ${totalSalary.toInt()} total',
+                  subtitle: 'of Rs ${_formatNumber(totalSalary)} total',
                 ),
                 StatsCard(
                   title: 'Today\'s Attendance',
-                  value: '$presentStudents/${MockData.studentAttendance.length}',
+                  value:
+                      '$presentStudents/${MockData.studentAttendance.length}',
                   icon: Icons.people_outline_rounded,
                   color: AppColors.attendanceAccent,
                   bgColor: AppColors.attendanceBg,
@@ -100,13 +113,15 @@ class ReportsScreen extends StatelessWidget {
                   const Divider(),
                   InfoRow(
                     label: 'Salary Disbursed',
-                    value: '- Rs ${MockData.salaries.where((s) => s.status == SalaryStatus.paid).fold(0.0, (s, sal) => s + sal.amount).toInt()}',
+                    value:
+                        '- Rs ${MockData.salaries.where((s) => s.status == SalaryStatus.paid).fold(0.0, (s, sal) => s + sal.amount).toInt()}',
                     valueColor: AppColors.error,
                   ),
                   const Divider(),
                   InfoRow(
                     label: 'Net Balance',
-                    value: 'Rs ${(collectedFees - totalExpenses - MockData.salaries.where((s) => s.status == SalaryStatus.paid).fold(0.0, (s, sal) => s + sal.amount)).toInt()}',
+                    value:
+                        'Rs ${(collectedFees - totalExpenses - MockData.salaries.where((s) => s.status == SalaryStatus.paid).fold(0.0, (s, sal) => s + sal.amount)).toInt()}',
                     valueColor: AppColors.primary,
                   ),
                 ],
@@ -149,9 +164,7 @@ class ReportsScreen extends StatelessWidget {
             children: [
               Text(label,
                   style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: color)),
+                      fontSize: 14, fontWeight: FontWeight.w600, color: color)),
               Text('$count students',
                   style: const TextStyle(
                       fontSize: 13, color: AppColors.textLight)),

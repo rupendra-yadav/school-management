@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:school_management_app/features/user/profile_page.dart';
 import '../models/user_model.dart';
 import '../features/auth/screens/splash_screen.dart';
 import '../features/auth/screens/login_screen.dart';
@@ -10,6 +9,7 @@ import '../features/salary/screens/salary_screens.dart';
 import '../features/attendance/screens/attendance_screens.dart';
 import '../features/engagement/screens/engagement_notes_screens.dart';
 import '../features/dashboard/screens/reports_screen.dart';
+import '../features/students/screens/student_list_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {
@@ -27,7 +27,6 @@ class AppRouter {
     }
   }
 
-  /// Navigate to a module screen based on module name
   static void navigateToModule(
       BuildContext context, String module, AppUser user) {
     Widget screen;
@@ -54,8 +53,8 @@ class AppRouter {
       case 'Reports':
         screen = const ReportsScreen();
         break;
-      case 'Profile':
-        screen = ProfileScreen(user: user);
+      case 'Students':
+        screen = const StudentListScreen();
         break;
       default:
         return;
@@ -65,17 +64,14 @@ class AppRouter {
       context,
       PageRouteBuilder(
         pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
-          return SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(1, 0),
-              end: Offset.zero,
-            ).animate(
-              CurvedAnimation(parent: animation, curve: Curves.easeOutCubic),
-            ),
-            child: child,
-          );
-        },
+        transitionsBuilder: (_, animation, __, child) => SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(1, 0),
+            end: Offset.zero,
+          ).animate(CurvedAnimation(
+              parent: animation, curve: Curves.easeOutCubic)),
+          child: child,
+        ),
         transitionDuration: const Duration(milliseconds: 300),
       ),
     );
